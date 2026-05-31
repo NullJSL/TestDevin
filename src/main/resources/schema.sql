@@ -1,6 +1,7 @@
 drop table t_coffee if exists;
 drop table t_order if exists;
 drop table t_order_coffee if exists;
+drop table t_user if exists;
 
 create table t_coffee (
     id bigint auto_increment,
@@ -23,4 +24,14 @@ create table t_order (
 create table t_order_coffee (
     coffee_order_id bigint not null,
     items_id bigint not null
+);
+
+create table t_user (
+    id bigint auto_increment,
+    create_time timestamp,
+    update_time timestamp,
+    username varchar(255) not null,
+    password varchar(255) not null,
+    primary key (id),
+    constraint uk_username unique (username)
 );
